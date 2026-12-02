@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberGuard | Login</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #071323, #102d48, #071323);
+  font-family: Arial, sans-serif;
+  color: white;
+  padding: 20px;
+}
+
+.login {
+  width: 100%;
+  max-width: 410px;
+  background: #142940;
+  padding: 38px 32px;
+  border-radius: 18px;
+  border: 1px solid #294a64;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.logo {
+  text-align: center;
+  font-size: 48px;
+}
+
+h1 {
+  text-align: center;
+  color: #20d6b0;
+  margin-bottom: 5px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #9db2c8;
+  font-size: 13px;
+  margin-bottom: 32px;
+}
+
+label {
+  display: block;
+  margin: 17px 0 8px;
+  color: #c6d6e6;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #385875;
+  background: #0a192b;
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: #20d6b0;
+  box-shadow: 0 0 8px #20d6b044;
+}
+
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #20d6b0;
+  color: #071b26;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #47edc9;
+}
+
+#mensagem {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 18px;
+  color: #20d6b0;
+}
+
+.footer {
+  text-align: center;
+  color: #718da8;
+  font-size: 11px;
+  margin-top: 28px;
+}
+
+.security {
+  text-align: center;
+  font-size: 12px;
+  color: #20d6b0;
+  margin-top: 20px;
+}
+
+/* PAINEL DE DEMONSTRAÇÃO */
+
+.monitor {
+  margin-top: 28px;
+  padding: 16px;
+  background: #081827;
+  border: 1px solid #20d6b0;
+  border-radius: 12px;
+}
+
+.monitor h2 {
+  color: #20d6b0;
+  font-size: 15px;
+  text-align: center;
+  margin: 0 0 8px;
+  letter-spacing: 1px;
+}
+
+.monitor-info {
+  color: #9db2c8;
+  text-align: center;
+  font-size: 11px;
+  margin-bottom: 14px;
+}
+
+.status {
+  color: #20d6b0;
+  font-size: 11px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+#teclas {
+  height: 125px;
+  overflow-y: auto;
+  background: #020b13;
+  border-radius: 7px;
+  border: 1px solid #294a64;
+  padding: 10px;
+  color: #20d6b0;
+  font-family: monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.monitor-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.monitor-actions button {
+  margin: 0;
+  padding: 10px;
+  font-size: 11px;
+}
+
+.monitor-actions .limpar {
+  background: #29445c;
+  color: white;
+}
+
+.aviso {
+  font-size: 10px;
+  color: #718da8;
+  text-align: center;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login">
+
+  <div class="logo">🛡️</div>
+
+  <h1>CYBERGUARD</h1>
+
+  <p class="subtitle">
+    SISTEMA DE SEGURANÇA DIGITAL
+  </p>
+
+  <form id="loginForm">
+
+    <label for="email">E-mail</label>
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Digite seu e-mail"
+      autocomplete="off"
+      required
+    >
+
+    <label for="senha">Senha</label>
+
+    <input
+      type="password"
+      id="senha"
+      placeholder="Digite sua senha"
+      autocomplete="new-password"
+      required
+    >
+
+    <button type="submit">
+      ENTRAR NO SISTEMA
+    </button>
+
+  </form>
+
+  <div id="mensagem"></div>
+
+  <div class="security">
+    🔒 AMBIENTE DE DEMONSTRAÇÃO
+  </div>
+
+  <!-- PAINEL VISÍVEL DE MONITORAMENTO -->
+
+  <div class="monitor">
+
+    <h2>⌨ KEYLOGGER — DEMONSTRAÇÃO</h2>
+
+    <div class="monitor-info">
+      Monitoramento educativo de eventos de teclado
+    </div>
+
+    <div class="status">
+      ● MONITORAMENTO ATIVO
+    </div>
+
+    <div id="teclas">
+      Aguardando teclas...
+    </div>
+
+    <div class="monitor-actions">
+
+      <button type="button" id="limpar" class="limpar">
+        LIMPAR REGISTROS
+      </button>
+
+    </div>
+
+    <div class="aviso">
+      Demonstração pública e visível. Campos de e-mail
+      e senha são excluídos do monitoramento.
+      Nenhum dado é enviado ou armazenado.
+    </div>
+
+  </div>
+
+  <div class="footer">
+    CYBERGUARD © 2026
+  </div>
+
+</div>
+
+<script>
+const formulario = document.getElementById("loginForm");
+const mensagem = document.getElementById("mensagem");
+
+formulario.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  mensagem.textContent =
+    "Demonstração concluída! Nenhum dado foi enviado.";
+});
+
+// MONITOR DE TECLADO - DEMONSTRAÇÃO
+
+const painel = document.getElementById("teclas");
+const botaoLimpar = document.getElementById("limpar");
+
+let registros = [];
+
+document.addEventListener("keydown", function(event) {
+
+  const elemento = event.target;
+
+  // Não monitora campos de entrada
+  if (
+    elemento instanceof HTMLInputElement ||
+    elemento instanceof HTMLTextAreaElement ||
+    elemento.isContentEditable
+  ) {
+    return;
+  }
+
+  const horario = new Date().toLocaleTimeString("pt-BR");
+
+  const registro = {
+    tecla: event.key,
+    horario: horario
+  };
+
+  registros.push(registro);
+
+  // Mantém apenas os últimos 50 eventos
+  if (registros.length > 50) {
+    registros.shift();
+  }
+
+  atualizarPainel();
+
+});
+
+function atualizarPainel() {
+
+  painel.textContent = "";
+
+  if (registros.length === 0) {
+    painel.textContent = "Aguardando teclas...";
+    return;
+  }
+
+  registros.forEach(function(registro) {
+
+    const linha = document.createElement("div");
+
+    linha.textContent =
+      "[" + registro.horario + "] Tecla: " +
+      registro.tecla;
+
+    painel.appendChild(linha);
+
+  });
+
+  painel.scrollTop = painel.scrollHeight;
+}
+
+// Limpar registros
+
+botaoLimpar.addEventListener("click", function() {
+
+  registros = [];
+
+  atualizarPainel();
+
+});
+
+// Disponibiliza inspeção local para testes
+window.cyberGuardDebug = {
+  consultar: function() {
+    return registros.map(registro => ({...registro}));
+  }
+};
+</script>
+
+</body>
+</html>
